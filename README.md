@@ -1,6 +1,6 @@
 # 📊 GitHub Repository Health Analytics
 
-Predicting open-source project sustainability using activity, contributor, and maintenance signals.
+Assessing and classifying open-source project sustainability using GitHub activity and maintenance signals.
 
 ## Overview
 Companies increasingly depend on open-source libraries, but most have no systematic way to assess whether a project is actively maintained or quietly dying before adopting it as a dependency. This project analyzes **100 popular GitHub repositories** using the GitHub REST API to build a composite health score and classify each repo as **Healthy**, **At Risk**, or **Abandoned** — based on trends in commit activity, contributor concentration, and issue/PR responsiveness, rather than a single vanity metric like star count.
@@ -66,21 +66,35 @@ streamlit run app.py
 
 ## Repository Structure
 ```
+Github repository health analytics/
+│
 ├── data/
-│   ├── raw/                         
-│   └── processed/                   
-├── notebooks/
+│   ├── raw/
+│   │   ├── contributors.csv
+│   │   ├── commit_activity.csv
+│   │   ├── issues.csv
+│   │   └── pull_requests.csv
+│   │
+│   └── processed/
+│       └── repository_health_dashboard.csv
+│
+├── Notebooks/
 │   ├── 01_data_collection.ipynb
 │   └── 02_data_cleaning_eda.ipynb
-├── scripts/
+│
+├── src/
 │   ├── github_api.py
-│   ├── commit_activity.py
 │   ├── contributors.py
+│   ├── commit_activity.py
 │   ├── issues.py
 │   └── pull_requests.py
-├── dashboard
-│   ├── app.py                         
-└── README.md
+│
+├── dashboard/
+│   └── app.py
+│
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
 
 ## Recommendation
